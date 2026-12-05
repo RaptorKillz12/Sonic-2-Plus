@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://d1e4muavtnun6"]
 
-[ext_resource type="Shader" uid="uid://drq4hwqwwn03c" path="res://Shaders/PaletteSwapRow.gdshader" id="1_22urb"]
 [ext_resource type="Script" uid="uid://c5bsudiuaxexk" path="res://Scripts/Player/player_skin.gd" id="1_tr44f"]
-[ext_resource type="Texture2D" uid="uid://lv4qey45t23s" path="res://Graphics/Palettes/SuperSonicPal.png" id="2_lu6d0"]
 [ext_resource type="Texture2D" uid="uid://ewcm8bns3lr4" path="res://Graphics/Players/SuperSonic.png" id="2_rlrft"]
 [ext_resource type="Texture2D" uid="uid://bjf2dsnw7ea5g" path="res://Graphics/Players/Sonic.png" id="2_uqmtl"]
 [ext_resource type="Texture2D" uid="uid://dlomjk6vm15ep" path="res://Graphics/Misc/DashDust.png" id="3_ll20w"]
+[ext_resource type="Material" uid="uid://dnu0ybveitkt4" path="res://Resources/CharacterPalettes/Sonic_Pal.tres" id="3_tr44f"]
 [ext_resource type="Texture2D" uid="uid://dvqglf8dididc" path="res://Graphics/Items/shield_plain.png" id="4_fe5jf"]
 
 [sub_resource type="Animation" id="86"]
@@ -497,6 +496,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="79"]
 resource_name = "idle"
 length = 5.5
+step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -504,10 +504,10 @@ tracks/0/path = NodePath("Sonic/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2, 2.1, 5.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001, 3.2, 3.3, 3.4, 3.5, 3.6000001, 3.7, 3.8, 3.9, 4, 4.1, 4.2000003, 4.3, 4.4, 4.5, 4.6, 4.7000003, 4.8, 4.9, 5, 5.1, 5.2, 5.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 0, 1]
+"values": [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 3]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -536,7 +536,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2, 2.501, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 9.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [2, 3, 4, 3, 4, 3, 4, 3, 4, 3, 4, 3, 4, 3, 5]
+"values": [4, 5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 5, 7]
 }
 
 [sub_resource type="Animation" id="114"]
@@ -553,7 +553,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [6]
+"values": [8]
 }
 
 [sub_resource type="Animation" id="116"]
@@ -571,7 +571,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [7, 8]
+"values": [9, 10]
 }
 
 [sub_resource type="Animation" id="117"]
@@ -588,25 +588,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [9]
-}
-
-[sub_resource type="Animation" id="109"]
-resource_name = "idle_super"
-length = 0.4
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sonic/Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 1]
+"values": [11]
 }
 
 [sub_resource type="Animation" id="80"]
@@ -947,7 +929,6 @@ _data = {
 &"idle2": SubResource("114"),
 &"idle3": SubResource("116"),
 &"idle4": SubResource("117"),
-&"idle_super": SubResource("109"),
 &"lookUp": SubResource("80"),
 &"lookUp_Super": SubResource("Animation_3ty7l"),
 &"peelOut": SubResource("87"),
@@ -965,14 +946,6 @@ _data = {
 &"walk": SubResource("85"),
 &"yRotation": SubResource("126")
 }
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eyb1p"]
-shader = ExtResource("1_22urb")
-shader_parameter/amount = 5.0
-shader_parameter/palRows = 16.0
-shader_parameter/row = 1.0
-shader_parameter/approximation = 0.0
-shader_parameter/paletteTexture = ExtResource("2_lu6d0")
 
 [sub_resource type="AtlasTexture" id="89"]
 atlas = ExtResource("3_ll20w")
@@ -1092,6 +1065,7 @@ _data = {
 [node name="Sonic" type="Node2D" unique_id=530439556]
 script = ExtResource("1_tr44f")
 super_sprites = ExtResource("2_rlrft")
+super_palette = ExtResource("3_tr44f")
 
 [node name="PlayerAnimation" type="AnimationPlayer" parent="." unique_id=80391745]
 root_node = NodePath("../..")
@@ -1101,7 +1075,7 @@ autoplay = &"idle"
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1773172727]
 light_mask = 4096
 z_index = 5
-material = SubResource("ShaderMaterial_eyb1p")
+material = ExtResource("3_tr44f")
 texture = ExtResource("2_uqmtl")
 offset = Vector2(0, -5)
 hframes = 16

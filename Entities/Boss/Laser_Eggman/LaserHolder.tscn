@@ -26,6 +26,10 @@ shape = SubResource("5")
 stream = ExtResource("5_rew13")
 bus = &"SFX"
 
+[node name="Explode" type="AudioStreamPlayer" parent="." unique_id=22568011]
+stream = ExtResource("4_c2v4m")
+bus = &"SFX"
+
 [node name="HitBox" type="Area2D" parent="." unique_id=1834286469]
 collision_layer = 0
 collision_mask = 528384
@@ -34,12 +38,16 @@ collision_mask = 528384
 modulate = Color(1, 0, 0, 1)
 shape = SubResource("5")
 
-[node name="Explode" type="AudioStreamPlayer" parent="." unique_id=22568011]
-stream = ExtResource("4_c2v4m")
-bus = &"SFX"
+[node name="Timers" type="Node" parent="." unique_id=1241122135]
 
-[node name="SmokeTimer" type="Timer" parent="." unique_id=419119310]
-wait_time = 0.1
+[node name="SmokeTimer" type="Timer" parent="Timers" unique_id=574484880]
+wait_time = 0.25
+
+[node name="FlashTime" type="Timer" parent="Timers" unique_id=1738070746]
+one_shot = true
+
+[node name="AnimationTime" type="Timer" parent="Timers" unique_id=1877849111]
+one_shot = true
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_DamageArea_area_entered"]
 [connection signal="area_exited" from="HitBox" to="." method="_on_HitBox_area_exited"]

@@ -10,12 +10,12 @@ var playerHit: Array = []
 
 @export_group("Components")
 @export var flashing_sprite: Sprite2D = null
+@export var eggman_face: AnimatedSprite2D
 
 var direction: int = -1 #left is -1, right is 1
 
 const DEATH_TIME: float = 4.0
 
-var forceDamage: bool = false
 var vulnerable: bool = true
 var defeated_flag: bool = false
 
@@ -26,7 +26,6 @@ var hoverOffset: float = 0.0
 ## This wil also control the time until the boss flees after the final hit.
 @onready var animation_timer: Timer = $Timers/AnimationTime
 @onready var smoke_timer: Timer = $Timers/SmokeTimer
-@onready var eggman_face: AnimatedSprite2D = $EggMobile/Robotnik
 var animationPriority: Array[StringName] = ["default","move","laugh","hit","exploded"]
 
 signal got_hit
@@ -60,7 +59,7 @@ func _physics_process(delta: float) -> void:
 		# loop through player hit as i
 		for i: Player2D in playerHit:
 			# check if damage entity is on or supertime is bigger then 0
-			if (i.is_attacking() or i.super_time > 0 or forceDamage):
+			if (i.is_attacking() or i.super_time > 0):
 				knockoff_player(i)
 				if hp > 0: _boss_hit()
 			# if destroying the enemy fails and hit player exists then hit player
@@ -129,7 +128,8 @@ func do_laugh() -> void:
 
 # animation to play, time is how long the animation should play for until it stops
 func set_animation(animation: StringName = "default", time: float = 0.0) -> void:
-	if animationPriority.has(animation) and eggman_face.is_playing():
+	
+	if eggman_face and animationPriority.has(animation) and eggman_face.is_playing():
 		var animID: int = animationPriority.find(animation)
 		var currentAnimID: int = animationPriority.find(eggman_face.animation)
 		if animID < currentAnimID:
@@ -152,7 +152,6 @@ func _on_DamageArea_area_entered(area: Area2D) -> void:
 	# damage checking
 	if area.get("parent") != null and area.is_attacking():
 		if !playerHit.has(area.parent):
-			forceDamage = true
 			playerHit.append(area.parent)
 
 
@@ -179,7 +178,8 @@ func _mark_defeated() -> void:
 	destroyed.emit()
 
 func _on_animation_timer_timeout() -> void:
-	eggman_face.stop()
+	if eggman_face:
+		eggman_face.stop()
 	if hp == 0 and !defeated_flag:
 		await start_defeated_phase()
 	elif velocity.x != 0:

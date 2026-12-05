@@ -44,7 +44,6 @@ position = Vector2(504, 288)
 [node name="Shutter2" parent="Entities" unique_id=425754669 instance=ExtResource("7_7thrb")]
 position = Vector2(904, 352)
 side = 2
-node_path = NodePath("../../Boss/SilverSonic")
 
 [node name="Shutter3" parent="Entities" unique_id=1162627286 instance=ExtResource("7_7thrb")]
 position = Vector2(1016, 352)
@@ -64,6 +63,7 @@ position = Vector2(1656, 352)
 
 [node name="Shutter8" parent="Entities" unique_id=1814576327 instance=ExtResource("7_7thrb")]
 position = Vector2(2184, 352)
+side = 2
 
 [node name="GoalArea" parent="Entities" unique_id=638280010 instance=ExtResource("8_1i625")]
 position = Vector2(3880, 256)
@@ -96,7 +96,7 @@ bossPath = NodePath("../SilverSonic")
 keepRightLocked = false
 
 [node name="SilverSonic" parent="Boss" unique_id=2097144010 instance=ExtResource("11_6iumj")]
-position = Vector2(856, 360)
+position = Vector2(840, 360)
 boss_name = "Silver Sonic"
 
 [node name="EggmanWindow" parent="Boss" unique_id=198920814 instance=ExtResource("12_iu1cr")]

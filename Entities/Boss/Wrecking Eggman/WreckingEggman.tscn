@@ -99,13 +99,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="5"]
 size = Vector2(48, 48)
 
-[node name="WreckingEggman" type="CharacterBody2D" unique_id=2093113368 node_paths=PackedStringArray("flashing_sprite")]
+[node name="WreckingEggman" type="CharacterBody2D" unique_id=2093113368 node_paths=PackedStringArray("flashing_sprite", "eggman_face")]
 z_index = 1
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("1_rewhg")
 boss_name = "Egg Wrecker"
 flashing_sprite = NodePath("EggMobile/EggFlash")
+eggman_face = NodePath("EggMobile/EggmanFace")
 
 [node name="EggMobile" type="Sprite2D" parent="." unique_id=779842042]
 position = Vector2(0, 19)
@@ -121,7 +122,7 @@ texture = ExtResource("3_m2u58")
 position = Vector2(10, -48)
 texture = ExtResource("4_jye54")
 
-[node name="Robotnik" type="AnimatedSprite2D" parent="EggMobile" unique_id=1237152115]
+[node name="EggmanFace" type="AnimatedSprite2D" parent="EggMobile" unique_id=1237152115]
 z_index = -1
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_x1amu")

@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c5bsudiuaxexk" path="res://Scripts/Player/player_skin.gd" id="1_5niup"]
 [ext_resource type="Texture2D" uid="uid://c05fsbnx0p7xf" path="res://Graphics/Players/Tails.png" id="2"]
+[ext_resource type="Material" uid="uid://duk8sk5otwu4l" path="res://Resources/CharacterPalettes/Tails_Pal.tres" id="2_x6kio"]
 [ext_resource type="Texture2D" uid="uid://dlomjk6vm15ep" path="res://Graphics/Misc/DashDust.png" id="3"]
 [ext_resource type="Script" uid="uid://nuug3t5ikkw1" path="res://Scripts/Player/TailsAnimator.gd" id="4"]
 [ext_resource type="Script" uid="uid://cd5v27g17hp0v" path="res://Scripts/Player/TailsSpriteSettings.gd" id="5"]
-[ext_resource type="Shader" uid="uid://drq4hwqwwn03c" path="res://Shaders/PaletteSwapRow.gdshader" id="5_5niup"]
-[ext_resource type="Texture2D" uid="uid://dh6fghheeip4i" path="res://Graphics/Palettes/SuperTails.png" id="6_1lxhp"]
 [ext_resource type="Texture2D" uid="uid://dvqglf8dididc" path="res://Graphics/Items/shield_plain.png" id="6_kof51"]
 
 [sub_resource type="Animation" id="86"]
@@ -874,14 +873,6 @@ _data = {
 &"yRotation": SubResource("133")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7tbjw"]
-shader = ExtResource("5_5niup")
-shader_parameter/amount = 4.0
-shader_parameter/palRows = 16.0
-shader_parameter/row = 1.0
-shader_parameter/approximation = 0.0
-shader_parameter/paletteTexture = ExtResource("6_1lxhp")
-
 [sub_resource type="AtlasTexture" id="89"]
 atlas = ExtResource("3")
 region = Rect2(0, 0, 48, 48)
@@ -1328,6 +1319,7 @@ _data = {
 
 [node name="Miles" type="Node2D" unique_id=2117608169]
 script = ExtResource("1_5niup")
+super_palette = ExtResource("2_x6kio")
 
 [node name="PlayerAnimation" type="AnimationPlayer" parent="." unique_id=1839252005]
 root_node = NodePath("../..")
@@ -1337,7 +1329,7 @@ autoplay = &"idle"
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1821024052]
 light_mask = 4096
 z_index = 5
-material = SubResource("ShaderMaterial_7tbjw")
+material = ExtResource("2_x6kio")
 position = Vector2(0, -4)
 texture = ExtResource("2")
 offset = Vector2(0, -5)
@@ -1356,7 +1348,7 @@ offset = Vector2(-9, -4)
 visible = false
 show_behind_parent = true
 light_mask = 4096
-material = SubResource("ShaderMaterial_7tbjw")
+material = ExtResource("2_x6kio")
 rotation = 6.28318
 texture = ExtResource("2")
 offset = Vector2(-5, -7)

@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://msycxndhmuin" path="res://Entities/Obstacles/InvisibleBarrier.tscn" id="34_kj37b"]
 [ext_resource type="PackedScene" uid="uid://dq7iu2jaofqew" path="res://Entities/Misc/character_cameo.tscn" id="35_o1y58"]
 [ext_resource type="PackedScene" uid="uid://gklj3ebdwveu" path="res://Entities/Items/Monitor.tscn" id="36_wdk6q"]
+[ext_resource type="Texture2D" uid="uid://d3axmk25kgugo" path="res://Graphics/Misc/Honey.png" id="37_74d0b"]
 [ext_resource type="PackedScene" uid="uid://bct374kjctkxr" path="res://Entities/Items/Checkpoint.tscn" id="37_nssuk"]
 [ext_resource type="PackedScene" uid="uid://l26y1wupkm3f" path="res://Entities/MainObjects/Signpost_New.tscn" id="38_47n6l"]
 [ext_resource type="PackedScene" uid="uid://jgm0h2yu3hvb" path="res://Entities/Enemies/Redz.tscn" id="39_rlief"]
@@ -112,55 +113,70 @@ position = Vector2(160, 1388)
 
 [node name="Spring" parent="Entities" unique_id=1754639371 instance=ExtResource("16_3mu10")]
 position = Vector2(832, 952)
+new_layer = 0
 
 [node name="Spring2" parent="Entities" unique_id=558824102 instance=ExtResource("16_3mu10")]
 position = Vector2(1344, 1528)
 type = 1
+new_layer = 0
 
 [node name="Spring3" parent="Entities" unique_id=944396223 instance=ExtResource("16_3mu10")]
 position = Vector2(2672, 1720)
+new_layer = 0
 
 [node name="Spring4" parent="Entities" unique_id=685285011 instance=ExtResource("16_3mu10")]
 position = Vector2(2800, 632)
+new_layer = 0
 
 [node name="Spring5" parent="Entities" unique_id=1672173673 instance=ExtResource("16_3mu10")]
 position = Vector2(3704, 408)
 spring_direction = 5
+new_layer = 0
 
 [node name="Spring6" parent="Entities" unique_id=2073034569 instance=ExtResource("16_3mu10")]
 position = Vector2(5056, 504)
 type = 1
+new_layer = 0
 
 [node name="Spring7" parent="Entities" unique_id=1291003353 instance=ExtResource("16_3mu10")]
 position = Vector2(5880, 1648)
 scale = Vector2(-1, 1)
 type = 1
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring8" parent="Entities" unique_id=255776634 instance=ExtResource("16_3mu10")]
 position = Vector2(6192, 1656)
+new_layer = 0
 
 [node name="Spring9" parent="Entities" unique_id=1422833059 instance=ExtResource("16_3mu10")]
 position = Vector2(6336, 1912)
+new_layer = 0
 
 [node name="Spring10" parent="Entities" unique_id=1223416894 instance=ExtResource("16_3mu10")]
 position = Vector2(7488, 1400)
+new_layer = 0
 
 [node name="Spring11" parent="Entities" unique_id=617147942 instance=ExtResource("16_3mu10")]
 position = Vector2(7616, 504)
+new_layer = 0
 
 [node name="Spring12" parent="Entities" unique_id=51603099 instance=ExtResource("16_3mu10")]
 position = Vector2(7744, 1400)
+new_layer = 0
 
 [node name="Spring13" parent="Entities" unique_id=1372439149 instance=ExtResource("16_3mu10")]
 position = Vector2(9800, 632)
+new_layer = 0
 
 [node name="Spring14" parent="Entities" unique_id=925147858 instance=ExtResource("16_3mu10")]
 position = Vector2(10992, 1944)
+new_layer = 0
 
 [node name="Spring15" parent="Entities" unique_id=1279647880 instance=ExtResource("16_3mu10")]
 position = Vector2(11648, 247)
 type = 1
+new_layer = 0
 
 [node name="BreakableEmerald" parent="Entities" unique_id=145491240 instance=ExtResource("20_j6uai")]
 position = Vector2(1344, 1264)
@@ -1015,6 +1031,7 @@ position = Vector2(11152, 1448)
 [node name="CharacterCameo" parent="Items" unique_id=853293716 instance=ExtResource("35_o1y58")]
 position = Vector2(10960, 232)
 present = 4
+characterTexture = ExtResource("37_74d0b")
 
 [node name="SignpostNew" parent="Items" unique_id=1993653771 instance=ExtResource("38_47n6l")]
 position = Vector2(11648, 1472)

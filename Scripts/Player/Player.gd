@@ -348,36 +348,11 @@ func _ready() -> void:
 	superSprite = spriteController.super_sprites
 	
 	# set super palettes
-	match (character):
-		Global.CHARACTERS.SONIC:
-			# shader texture sizes need to be to the power of 2
-			playerPal.set_shader_parameter("amount",5)
-			playerPal.set_shader_parameter("palRows",16)
-			playerPal.set_shader_parameter("row",0)
-			playerPal.set_shader_parameter("paletteTexture",load("res://Graphics/Palettes/SuperSonicPal.png"))
-		Global.CHARACTERS.TAILS:
-			playerPal.set_shader_parameter("amount",8)
-			playerPal.set_shader_parameter("palRows",16)
-			playerPal.set_shader_parameter("row",0)
-			playerPal.set_shader_parameter("paletteTexture",load("res://Graphics/Palettes/SuperTails.png"))
-		Global.CHARACTERS.KNUCKLES:
-			playerPal.set_shader_parameter("amount",4)
-			playerPal.set_shader_parameter("palRows",16)
-			playerPal.set_shader_parameter("row",0)
-			playerPal.set_shader_parameter("paletteTexture",load("res://Graphics/Palettes/SuperKnuckles.png"))
-			strength = Global.STRENGTH_TIER.SUPER
-		Global.CHARACTERS.AMY:
-			playerPal.set_shader_parameter("amount",4)
-			playerPal.set_shader_parameter("palRows",8)
-			playerPal.set_shader_parameter("row",0)
-			playerPal.set_shader_parameter("paletteTexture",load("res://Graphics/Palettes/SuperAmy.png"))
-		Global.CHARACTERS.MIGHTY:
-			playerPal.set_shader_parameter("amount",4)
-			playerPal.set_shader_parameter("palRows",16)
-			playerPal.set_shader_parameter("row",0)
-			playerPal.set_shader_parameter("paletteTexture",load("res://Graphics/Palettes/SuperKnuckles.png"))
-		#Global.CHARACTERS.RAY:
-	
+	playerPal = newSprite.super_palette
+	sprite.material = playerPal
+	if Global.hud:
+		Global.hud.set_life_icon_palette(playerPal)
+
 	# Checkpoints
 	await get_tree().process_frame
 	for i in Global.checkpoints:
@@ -591,7 +566,7 @@ func _process(delta:float ) -> void:
 				super_time = 0
 				if character == Global.CHARACTERS.SONIC:
 					sprite.texture = normalSprite
-					strength = Global.STRENGTH_TIER.NORMAL
+					#strength = get_player_strength()
 				
 		if (super_time <= 0):
 			if (shield != SHIELDS.NONE):
@@ -1316,6 +1291,7 @@ func switch_physics() -> void:
 	jmp = determine_jump_property()
 	grv = GRAVITY_WATER if is_in_water else GRAVITY_NORMAL
 	releaseJmp = 2.0 if is_in_water else 4.0
+	strength = get_player_strength()
 
 
 func _on_SparkleTimer_timeout() -> void:
@@ -1429,6 +1405,17 @@ func _on_BubbleTimer_timeout() -> void:
 		get_parent().add_child(bub)
 
 # player actions
+func get_player_strength() -> int:
+	var power_level: int = Global.STRENGTH_TIER.NORMAL
+	
+	match character:
+		Global.CHARACTERS.KNUCKLES:
+			power_level = Global.STRENGTH_TIER.SUPER
+		Global.CHARACTERS.MIGHTY:
+			power_level = Global.STRENGTH_TIER.STRONG
+	if is_super: power_level = Global.STRENGTH_TIER.SUPER
+	
+	return power_level as int
 
 # player movements
 func action_move(delta: float) -> void:

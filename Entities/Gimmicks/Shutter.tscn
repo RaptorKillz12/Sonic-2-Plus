@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://blwewyk2fnrew"]
+[gd_scene format=3 uid="uid://blwewyk2fnrew"]
 
 [ext_resource type="Texture2D" uid="uid://cggbnk4jjwqa1" path="res://Graphics/Obstacles/Walls/shutter.png" id="1"]
 [ext_resource type="Script" uid="uid://cqg0c038dpjmu" path="res://Scripts/Gimmicks/Shutter.gd" id="2"]
@@ -7,42 +7,42 @@
 resource_local_to_scene = true
 size = Vector2(16, 64)
 
-[node name="Shutter" type="CharacterBody2D"]
+[node name="Shutter" type="CharacterBody2D" unique_id=1845561226]
 collision_layer = 8207
 collision_mask = 0
 script = ExtResource("2")
 
-[node name="Shutter" type="Sprite2D" parent="."]
+[node name="Shutter" type="Sprite2D" parent="." unique_id=260250268]
 texture = ExtResource("1")
 
-[node name="Mask" type="CollisionShape2D" parent="."]
+[node name="Mask" type="CollisionShape2D" parent="." unique_id=1392270531]
 shape = SubResource("1")
 
-[node name="OpenShutter" type="Area2D" parent="."]
+[node name="OpenShutter" type="Area2D" parent="." unique_id=1415126249]
 position = Vector2(-32, 0)
 scale = Vector2(3, 1)
 collision_layer = 0
 collision_mask = 4096
 
-[node name="Mask" type="CollisionShape2D" parent="OpenShutter"]
+[node name="Mask" type="CollisionShape2D" parent="OpenShutter" unique_id=1813417763]
 modulate = Color(0, 0.298039, 1, 1)
 shape = SubResource("1")
 
-[node name="CloseShutter" type="Area2D" parent="."]
+[node name="CloseShutter" type="Area2D" parent="." unique_id=1836645462]
 position = Vector2(-128, 0)
 collision_layer = 0
 collision_mask = 4096
 
-[node name="Mask" type="CollisionShape2D" parent="CloseShutter"]
+[node name="Mask" type="CollisionShape2D" parent="CloseShutter" unique_id=1013244142]
 modulate = Color(1, 0, 0, 1)
 shape = SubResource("1")
 
-[node name="CloseShutter2" type="Area2D" parent="."]
+[node name="CloseShutter2" type="Area2D" parent="." unique_id=683518402]
 position = Vector2(48, 0)
 collision_layer = 0
 collision_mask = 4096
 
-[node name="Mask" type="CollisionShape2D" parent="CloseShutter2"]
+[node name="Mask" type="CollisionShape2D" parent="CloseShutter2" unique_id=1925534099]
 modulate = Color(1, 0, 0, 1)
 shape = SubResource("1")
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c30uceea18q1w"]
 
 [ext_resource type="Texture2D" uid="uid://dloxtqer7p78l" path="res://Graphics/HUD/hud_lives.png" id="2_cfvjc"]
-[ext_resource type="Material" uid="uid://bveqi5m5ihsgj" path="res://Shaders/PlayerPalette.tres" id="2_xy7bp"]
+[ext_resource type="Material" uid="uid://csk3c6y5h1s4u" path="res://Resources/CharacterPalettes/Amy_Pal.tres" id="2_dwo3g"]
 [ext_resource type="FontFile" uid="uid://cj70hn8i05uo5" path="res://Graphics/HUD/hud_lives_numerals.png" id="3_eauoj"]
 [ext_resource type="Texture2D" uid="uid://dd5ffcchxy6kx" path="res://Graphics/HUD/HUD_BossHP_Icon.png" id="3_v2qyy"]
 [ext_resource type="Texture2D" uid="uid://c71s1heajyvoh" path="res://Graphics/HUD/HUD_BossHP_MeterEnd.png" id="4_85yys"]
@@ -859,13 +859,13 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="EggMeterStart" type="Sprite2D" parent="Boss Life" unique_id=439878615]
-material = ExtResource("2_xy7bp")
+material = ExtResource("2_dwo3g")
 position = Vector2(-48, 16)
 texture = ExtResource("3_v2qyy")
 centered = false
 
 [node name="EggMeterEnd" type="Sprite2D" parent="Boss Life" unique_id=1331917535]
-material = ExtResource("2_xy7bp")
+material = ExtResource("2_dwo3g")
 position = Vector2(112, 24)
 texture = ExtResource("4_85yys")
 centered = false
@@ -908,7 +908,6 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="LifeCounter" type="Control" parent="." unique_id=775456047]
-visible = false
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
@@ -920,7 +919,7 @@ offset_bottom = -8.0
 grow_vertical = 0
 
 [node name="Icon" type="Sprite2D" parent="LifeCounter" unique_id=1925817341]
-material = ExtResource("2_xy7bp")
+material = ExtResource("2_dwo3g")
 texture = ExtResource("2_cfvjc")
 centered = false
 vframes = 8
@@ -1054,7 +1053,7 @@ region_enabled = true
 region_rect = Rect2(0, 64, 40, 16)
 
 [node name="LifeIcon" type="Sprite2D" parent="P1Counters" unique_id=1443727772]
-material = ExtResource("2_xy7bp")
+material = ExtResource("2_dwo3g")
 position = Vector2(0, 88)
 texture = ExtResource("2_cfvjc")
 centered = false
@@ -1118,7 +1117,7 @@ region_enabled = true
 region_rect = Rect2(0, 64, 40, 16)
 
 [node name="LifeIcon" type="Sprite2D" parent="P2Counters" unique_id=1280979907]
-material = ExtResource("2_xy7bp")
+material = ExtResource("2_dwo3g")
 position = Vector2(8, 96)
 texture = ExtResource("2_cfvjc")
 centered = false
@@ -1235,7 +1234,7 @@ anchor_top = 0.003
 anchor_right = 1.0
 anchor_bottom = 0.003
 offset_top = -86.272
-offset_right = 29958.4
+offset_right = 30438.4
 offset_bottom = 169.728
 grow_horizontal = 0
 grow_vertical = 2

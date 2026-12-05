@@ -188,13 +188,14 @@ _data = {
 &"SPIN": SubResource("Animation_mavgo")
 }
 
-[node name="HelicopterEggman" type="CharacterBody2D" unique_id=953478437 node_paths=PackedStringArray("flashing_sprite")]
+[node name="HelicopterEggman" type="CharacterBody2D" unique_id=953478437 node_paths=PackedStringArray("flashing_sprite", "eggman_face")]
 z_index = 1
 collision_layer = 16384
 collision_mask = 8388608
 script = ExtResource("1_adpj0")
 boss_name = "Egg Drillster"
 flashing_sprite = NodePath("EggMobile/EggFlash")
+eggman_face = NodePath("EggMobile/EggmanFace")
 
 [node name="EggMobile" type="Sprite2D" parent="." unique_id=30230732]
 position = Vector2(0, 19)
@@ -213,7 +214,7 @@ visible = false
 position = Vector2(36, -8)
 texture = ExtResource("3_0ilxg")
 
-[node name="Robotnik" type="AnimatedSprite2D" parent="EggMobile" unique_id=1607180667]
+[node name="EggmanFace" type="AnimatedSprite2D" parent="EggMobile" unique_id=1607180667]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_x1amu")
 

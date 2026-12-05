@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://bdaih80dlev3f"]
 
 [ext_resource type="Script" uid="uid://c5bsudiuaxexk" path="res://Scripts/Player/player_skin.gd" id="1_s576a"]
-[ext_resource type="Shader" uid="uid://drq4hwqwwn03c" path="res://Shaders/PaletteSwapRow.gdshader" id="1_v6hgx"]
 [ext_resource type="Texture2D" uid="uid://cndrds5482vh5" path="res://Graphics/Players/Knuckles.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://bbpeu7ggf4kd4" path="res://Graphics/Palettes/SuperKnuckles.png" id="2_86lr5"]
+[ext_resource type="Material" uid="uid://bs7lisq455a7" path="res://Resources/CharacterPalettes/Knuckles_Pal.tres" id="2_t72vo"]
 [ext_resource type="Texture2D" uid="uid://dlomjk6vm15ep" path="res://Graphics/Misc/DashDust.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://dvqglf8dididc" path="res://Graphics/Items/shield_plain.png" id="4_6hh3f"]
 
@@ -786,14 +785,6 @@ _data = {
 &"yRotation": SubResource("129")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vbg0h"]
-shader = ExtResource("1_v6hgx")
-shader_parameter/amount = 5.0
-shader_parameter/palRows = 16.0
-shader_parameter/row = 1.0
-shader_parameter/approximation = 0.0
-shader_parameter/paletteTexture = ExtResource("2_86lr5")
-
 [sub_resource type="AtlasTexture" id="89"]
 atlas = ExtResource("3")
 region = Rect2(0, 0, 48, 48)
@@ -911,6 +902,7 @@ _data = {
 
 [node name="Knuckles" type="Node2D" unique_id=1627072942]
 script = ExtResource("1_s576a")
+super_palette = ExtResource("2_t72vo")
 
 [node name="PlayerAnimation" type="AnimationPlayer" parent="." unique_id=1457233141]
 root_node = NodePath("../..")
@@ -920,7 +912,7 @@ autoplay = &"idle"
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1212828933]
 light_mask = 4096
 z_index = 5
-material = SubResource("ShaderMaterial_vbg0h")
+material = ExtResource("2_t72vo")
 texture = ExtResource("2")
 offset = Vector2(0, -5)
 hframes = 16

@@ -115,7 +115,8 @@ func set_hud_visibility(vis: bool) -> void:
 		$P2Counters.hide()
 		$DeathTimers.hide()
 
-
+func set_life_icon_palette(res: Resource) -> void:
+	$LifeCounter/Icon.material = res
 
 func PlayTitleCardAnimaiton() -> void:
 	$LevelCard.visible = true
