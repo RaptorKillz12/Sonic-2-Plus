@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dssvnqhv8cqor"]
+
+[ext_resource type="Script" uid="uid://daydtb5y51284" path="res://Scripts/Scene/scz_wing_fortress_fly_trigger.gd" id="1_y61np"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ta1g"]
+size = Vector2(138, 282)
+
+[node name="SCZWingFortressFlyTrigger" type="Area2D" unique_id=359057386 node_paths=PackedStringArray("wing_fortress")]
+collision_layer = 0
+collision_mask = 4096
+script = ExtResource("1_y61np")
+wing_fortress = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75510696]
+position = Vector2(59, 131)
+shape = SubResource("RectangleShape2D_4ta1g")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

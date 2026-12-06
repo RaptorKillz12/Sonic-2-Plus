@@ -1,18 +1,26 @@
+class_name TornadoMover
 extends Node2D
 
 #Handle the following logic for the Tornado in Sky Chase Zone and Wing Fortress.
+@export_group("Movement Properties")
+@export var target_position: Node2D
+@export var move_speed: float
 
-## If false, the player cannot control the Tornado.
+@export_group("Player Management")
+@export var grab_player_at_start: bool = false
 @export var allow_player_steering: bool = true
+@export var free_player_on_jump: bool = true
 
 var player: Player2D = null
-@onready var tornado: CharacterBody2D = get_node("Tornado")
+@onready var tornado: Tornado2D = get_node("Tornado")
 @onready var parent: Node = get_parent()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if Global.saved_checkpoint < 0:
+	if grab_player_at_start and Global.saved_checkpoint < 0:
 		player = Global.players[0]
+	
+	tornado.player_touched.connect(player_touched)
 	tornado.plane_damaged.connect(tornado_damage)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -25,11 +33,8 @@ func _process(delta: float) -> void:
 	else:
 		player = null
 		queue_free()
-	
-	if !player:
-		return
 
-	if allow_player_steering:
+	if allow_player_steering and player:
 		global_position.x = player.global_position.x - 32
 		var camera: Camera2D = player.camera
 		if Global.stage_cleared:
@@ -54,15 +59,16 @@ func _process(delta: float) -> void:
 						player.global_position.y += 1
 						player.verticalSensorMiddle.force_raycast_update()
 		global_position.y = clamp(global_position.y,camera.limit_top + 40,camera.limit_bottom - 64)
-	else:
+	elif player:
 		player.position.x = global_position.x + 32
-	
-	## The following only occurs if the direct parent is a Path2D, so this can't happen in Sky Chase.
-	if parent is PathFollow2D:
-		var this: PathFollow2D = parent
-		if this.progress_ratio >= 1.0 and player:
-			player = null
+		global_position.x += move_speed*delta
+	else:
+		global_position.x += move_speed*delta
 
 func tornado_damage() -> void:
 	allow_player_steering = false
 	player = null
+	
+
+func player_touched(new_player: Player2D) -> void:
+	if !player: player = new_player

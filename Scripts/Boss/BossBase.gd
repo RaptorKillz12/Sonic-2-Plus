@@ -40,6 +40,7 @@ var active: bool = false: set = boss_start
 func boss_start(value: bool) -> void:
 	if value:
 		boss_started.emit()
+		_on_boss_started()
 	active = value
 
 
@@ -98,6 +99,8 @@ func _boss_hit() -> void:
 		emit_signal("got_hit")
 		boss_defeated.emit()
 
+func _on_boss_started() -> void:
+	pass
 
 func _on_body_entered(body: Player2D) -> void:
 	# add to player list

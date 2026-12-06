@@ -3,61 +3,46 @@ extends EnemyBase
 var Projectile: PackedScene = preload("res://Entities/Enemies/Projectiles/ScratchProjectile.tscn")
 @export var bulletSound: AudioStream = preload("res://Audio/SFX/Objects/s2br_Projectile.wav")
 
-var state: int = 0
+var awake: bool = false
 var state_timer: float = 0.0
 var origin: = Vector2.ZERO
 var direction: int = -1
-var active_flag: bool = false
+var is_shooting: bool = false
 var shots_queued: int = 0
 
+var players: Array[Player2D] = []
+
 @onready var sprite: AnimatedSprite2D = $CluckerSprite
+@onready var hitbox: Area2D = $DamageArea
 
 func _ready() -> void:
 	super()
 	direction = -sign(scale.x)
 	global_position.y += 16
 	origin = global_position
-	$DamageArea.monitoring = false
+	hitbox.monitoring = false
 	sprite.hide()
 
 func _physics_process(delta: float) -> void:
-	var diff: Vector2 = GlobalFunctions.get_orientation_to_player(global_position)
-	
-	if abs(diff.length()) < 128 and state == 0:
-		state = 1
-		$DamageArea.monitoring = true
-		sprite.show()
-		shots_queued = 3
-		state_timer = 0.5
-	elif abs(diff.length()) > 128 and !active_flag:
-		state = 0
-		$DamageArea.monitoring = false
-		sprite.hide()
-	match state:
-		0:
-			if !active_flag:
-				var target_pos: float = origin.y
-				global_position.y = move_toward(global_position.y,target_pos,64*delta)
-		1: #Active
-			state_timer -= delta
-			var target_pos: float = origin.y-16
-			global_position.y = move_toward(global_position.y,target_pos,64*delta)
+	if awake:
+		run_active_state(delta)
 
-			if global_position.y == target_pos and !active_flag and state_timer <= 0:
-				#Prioritize shooting
-				if shots_queued > 0:
-					active_flag = true
-					sprite.play("Shoot")
-					shootBullet()
-					return
-				
-				var dir_test: int = sign(diff.x)
-				if dir_test != direction and dir_test != 0:
-					active_flag = true
-					sprite.play("Turn")
-					state_timer = 1.0
-					shots_queued = 3
-				
+func run_active_state(delta: float) -> void:
+	state_timer -= delta
+	if !is_shooting and state_timer <= 0:
+		#Prioritize shooting
+		if shots_queued > 0:
+			is_shooting = true
+			sprite.play("Shoot")
+			shootBullet()
+			return
+		var diff: Vector2 = GlobalFunctions.get_orientation_to_player(global_position)
+		var dir_test: int = sign(diff.x)
+		if dir_test != direction and dir_test != 0:
+			is_shooting = true
+			sprite.play("Turn")
+			state_timer = 1.0
+			shots_queued = 3
 
 func shootBullet() -> void:
 	# Shoot stabdard bullet
@@ -67,10 +52,10 @@ func shootBullet() -> void:
 	# set position with offset
 	bullet.global_position = global_position + Vector2(16*direction,8)
 	bullet.scale.x = 1
-	bullet.velocity.x = (direction * 180)
+	bullet.velocity.x = (direction * 200)
 
 func _on_clucker_sprite_animation_finished() -> void:
-	active_flag = false
+	is_shooting = false
 	if sprite.animation == "Turn":
 		direction = 0-direction
 		scale.x = 0-scale.x
@@ -80,7 +65,43 @@ func _on_clucker_sprite_animation_finished() -> void:
 		if shots_queued == 0:
 			$ReloadTimer.start(1.0)
 	sprite.play("default")
-
+	if players.is_empty():
+		await disappear()
 
 func _on_reload_timer_timeout() -> void:
 	shots_queued = 3
+
+func disappear() -> void:
+	shots_queued = 0
+	var tween: Tween = create_tween()
+	tween.tween_property(self,"global_position:y",origin.y,0.25)
+	await get_tree().create_timer(0.25).timeout
+	if players.is_empty():
+		sprite.hide()
+		hitbox.monitoring = false
+		awake = false
+	else:
+		await appear()
+
+func appear() -> void:
+	sprite.show()
+	var tween: Tween = create_tween()
+	tween.tween_property(self,"global_position:y",origin.y-16,0.25)
+	await get_tree().create_timer(0.25).timeout
+	hitbox.monitoring = true
+	awake = true
+	is_shooting = false
+	state_timer = 0.5
+	shots_queued = 3
+
+
+func _on_player_sensor_body_entered(body: Node2D) -> void:
+	if body is Player2D:
+		if players.is_empty():
+			players.append(body)
+			await appear()
+
+
+func _on_player_sensor_body_exited(body: Node2D) -> void:
+	if body is Player2D:
+		players.erase(body)

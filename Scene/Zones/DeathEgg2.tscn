@@ -8,12 +8,18 @@
 [ext_resource type="PackedScene" uid="uid://bn6gwvkcne5wg" path="res://Scene/level_layouts/layout_dez_2.scn" id="5_uwhgd"]
 [ext_resource type="PackedScene" uid="uid://blwewyk2fnrew" path="res://Entities/Gimmicks/Shutter.tscn" id="7_7thrb"]
 [ext_resource type="PackedScene" uid="uid://p7n68euqgca8" path="res://Entities/MainObjects/GoalArea.tscn" id="8_1i625"]
+[ext_resource type="Script" uid="uid://digjlpkxsel1b" path="res://Scripts/Scene/dez_egg_robo_cutscene.gd" id="10_mn1ji"]
 [ext_resource type="PackedScene" uid="uid://bwr3g232p2psd" path="res://Entities/Boss/SilverSonic/SilverSonic.tscn" id="11_6iumj"]
 [ext_resource type="PackedScene" uid="uid://bgodeg4oddje6" path="res://Entities/MainObjects/BoundrySetter.tscn" id="11_cvek8"]
-[ext_resource type="Script" uid="uid://bgl8irdaf6gv0" path="res://Scene/Cutscenes/dez_cutscene_handler.gd" id="11_mn1ji"]
 [ext_resource type="PackedScene" uid="uid://cr0ig40i3kkmg" path="res://Entities/Boss/SilverSonic/eggman_window.tscn" id="12_iu1cr"]
 [ext_resource type="PackedScene" uid="uid://vh0ailk0432j" path="res://Entities/Boss/BossBoundrySetter.tscn" id="14_uwhgd"]
 [ext_resource type="PackedScene" uid="uid://bmsutfc5bals8" path="res://Entities/Boss/eggman_mechless.tscn" id="16_i313q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwhgd"]
+size = Vector2(40, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mn1ji"]
+size = Vector2(20, 232)
 
 [node name="DeathEgg2" type="Node2D" unique_id=590508611]
 script = ExtResource("1_588bb")
@@ -41,9 +47,10 @@ disablePartner = true
 [node name="Shutter" parent="Entities" unique_id=581798411 instance=ExtResource("7_7thrb")]
 position = Vector2(504, 288)
 
-[node name="Shutter2" parent="Entities" unique_id=425754669 instance=ExtResource("7_7thrb")]
+[node name="Shutter2" parent="Entities" unique_id=425754669 node_paths=PackedStringArray("opener") instance=ExtResource("7_7thrb")]
 position = Vector2(904, 352)
 side = 2
+opener = NodePath("../../Boss/SilverSonic")
 
 [node name="Shutter3" parent="Entities" unique_id=1162627286 instance=ExtResource("7_7thrb")]
 position = Vector2(1016, 352)
@@ -82,7 +89,26 @@ bottomBoundry = 416
 [node name="Hazards" type="Node" parent="." unique_id=781892792]
 
 [node name="DEZ_Cutscene_Handler" type="Node" parent="." unique_id=2140210794]
-script = ExtResource("11_mn1ji")
+
+[node name="DEZEggRoboCutscene" type="Area2D" parent="DEZ_Cutscene_Handler" unique_id=443289137 node_paths=PackedStringArray("eggman", "door")]
+collision_layer = 0
+collision_mask = 4096
+script = ExtResource("10_mn1ji")
+eggman = NodePath("../../Boss/Eggman_Mechless")
+door = NodePath("../../Entities/Shutter3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DEZ_Cutscene_Handler/DEZEggRoboCutscene" unique_id=1093715130]
+position = Vector2(1000, 336)
+shape = SubResource("RectangleShape2D_uwhgd")
+
+[node name="EggmanStopPoint" type="Area2D" parent="DEZ_Cutscene_Handler" unique_id=371574573]
+position = Vector2(2048, 360)
+collision_layer = 0
+collision_mask = 16384
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DEZ_Cutscene_Handler/EggmanStopPoint" unique_id=1042210740]
+position = Vector2(0, -92)
+shape = SubResource("RectangleShape2D_mn1ji")
 
 [node name="Items" type="Node" parent="." unique_id=1729718145]
 
@@ -103,6 +129,10 @@ boss_name = "Silver Sonic"
 position = Vector2(704, 312)
 silver_sonic = NodePath("../SilverSonic")
 
-[node name="Eggman_Mechless" parent="Boss" unique_id=2009577245 instance=ExtResource("16_i313q")]
+[node name="Eggman_Mechless" parent="Boss" unique_id=2009577245 node_paths=PackedStringArray("controller") instance=ExtResource("16_i313q")]
 position = Vector2(1088, 368)
 collision_mask = 4080
+controller = NodePath("../../DEZ_Cutscene_Handler/DEZEggRoboCutscene")
+
+[connection signal="body_entered" from="DEZ_Cutscene_Handler/DEZEggRoboCutscene" to="DEZ_Cutscene_Handler/DEZEggRoboCutscene" method="_on_body_entered"]
+[connection signal="body_entered" from="DEZ_Cutscene_Handler/EggmanStopPoint" to="DEZ_Cutscene_Handler/DEZEggRoboCutscene" method="_on_eggman_stop_point_body_entered"]

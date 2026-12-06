@@ -28,7 +28,7 @@ func _ready() -> void:
 			$OpenShutter.queue_free()
 			$CloseShutter.queue_free()
 			$CloseShutter2.queue_free()
-			if opener and opener.has_signaler("OpenDoor"):
+			if opener and opener.has_signal("OpenDoor"):
 				opener.OpenDoor.connect(force_open)
 				opener.CloseDoor.connect(force_close)
 

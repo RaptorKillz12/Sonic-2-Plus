@@ -73,6 +73,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_5kyvv"]
+radius = 128.0
+
 [node name="Scratch" type="CharacterBody2D" unique_id=1315059180 groups=["Enemy"]]
 collision_layer = 16384
 collision_mask = 0
@@ -104,8 +107,19 @@ rect = Rect2(-160, -120, 320, 240)
 [node name="ReloadTimer" type="Timer" parent="." unique_id=531353473]
 one_shot = true
 
+[node name="PlayerSensor" type="Area2D" parent="." unique_id=1224363666]
+collision_layer = 0
+collision_mask = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSensor" unique_id=1042536829]
+visible = false
+shape = SubResource("CircleShape2D_5kyvv")
+debug_color = Color(0.61055017, 0.6253981, 1, 0)
+
 [connection signal="area_entered" from="DamageArea" to="." method="_on_DamageArea_area_entered"]
 [connection signal="body_entered" from="DamageArea" to="." method="_on_body_entered"]
 [connection signal="body_exited" from="DamageArea" to="." method="_on_body_exited"]
 [connection signal="animation_finished" from="CluckerSprite" to="." method="_on_clucker_sprite_animation_finished"]
 [connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]
+[connection signal="body_entered" from="PlayerSensor" to="." method="_on_player_sensor_body_entered"]
+[connection signal="body_exited" from="PlayerSensor" to="." method="_on_player_sensor_body_exited"]

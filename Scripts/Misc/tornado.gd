@@ -31,6 +31,7 @@ var parenter_pilots: Array[int] = [
 var standing_players: Array[Player2D] = []
 var explosion_timer: float = 0.0
 
+signal player_touched(player: Player2D)
 signal plane_damaged
 
 func _ready() -> void:
@@ -87,7 +88,8 @@ func _physics_process(delta: float) -> void:
 
 func _on_player_sensor_body_entered(body: Node2D) -> void:
 	if body is Player2D:
-		standing_players.append(body)
+		#standing_players.append(body)
+		player_touched.emit(body)
 
 
 func _on_player_sensor_body_exited(body: Node2D) -> void:

@@ -6,7 +6,7 @@ extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-enum STATES{NORMAL,AIR,HURT,LAUGH,FEAR}
+enum STATES{NORMAL,AIR,HURT,FLY}
 var state: STATES = STATES.NORMAL
 var state_timer: float = 0.0
 
@@ -18,24 +18,29 @@ var inputs: Array[float] = [0,0,0,0,0,0,0,0]
 const INPUTACTIONS_P1 = [["ui_left","ui_right"],["ui_up","ui_down"],"ui_accept","ui_select","ui_cancel","ui_super","ui_pause"]
 var inputActions: Array = INPUTACTIONS_P1
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -300.0
+const SPEED = 400.0
 
 var target_animation: String = "default"
 
 func _physics_process(delta: float) -> void:
+	match state:
+		STATES.NORMAL:
+			do_normal_controls(delta)
+		STATES.AIR:
+			do_normal_controls(delta)
+		STATES.FLY:
+			do_flying_controls(delta)
+
+func do_normal_controls(delta: float) -> void:
 	get_controls()
-	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	# Handle jump.
 	if inputs[INPUTS.ACTION] and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = -300.0
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := inputs[INPUTS.XINPUT]
 	if direction:
 		velocity.x = move_toward(velocity.x, direction * SPEED, 120*delta)
@@ -44,6 +49,17 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED*2*delta)
 	move_and_slide()
 	animate_eggman()
+	global_position.x = clampf(global_position.x,Global.hardBorderLeft,Global.hardBorderRight)
+
+func do_flying_controls(delta: float) -> void:
+	get_controls()
+	var direction := inputs[INPUTS.XINPUT]
+	if direction:
+		velocity.x = move_toward(velocity.x, direction * SPEED*2, 160*delta)
+		sprite.scale.x = sign(direction)
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED*2*delta)
+	move_and_slide()
 	global_position.x = clampf(global_position.x,Global.hardBorderLeft,Global.hardBorderRight)
 
 func set_facing_direction(left: bool = false) -> void:
@@ -57,6 +73,8 @@ func get_controls() -> void:
 		inputs[INPUTS.XINPUT] = -int(Input.is_action_pressed(inputActions[INPUTS.XINPUT][0]))+int(Input.is_action_pressed(inputActions[INPUTS.XINPUT][1]))
 		inputs[INPUTS.YINPUT] = -int(Input.is_action_pressed(inputActions[INPUTS.YINPUT][0]))+int(Input.is_action_pressed(inputActions[INPUTS.YINPUT][1]))
 
+func play_animation(anim_name:StringName) -> void:
+	sprite.play(anim_name)
 
 func animate_eggman() -> void:
 	if velocity.y < 0:

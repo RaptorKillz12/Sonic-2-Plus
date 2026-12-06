@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c16oywkonjngr"]
+
+[ext_resource type="Script" uid="uid://g78wpmrpq7ss" path="res://Scripts/Objects/wfz_boss_barrier.gd" id="1_ricar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vq7xd"]
+size = Vector2(16, 160)
+
+[node name="WFZBossBarrier" type="StaticBody2D" unique_id=1039786323]
+collision_layer = 8192
+collision_mask = 0
+script = ExtResource("1_ricar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1784939588]
+position = Vector2(8, 80)
+shape = SubResource("RectangleShape2D_vq7xd")
+
+[node name="LaserBeam" type="ColorRect" parent="." unique_id=1217514384]
+offset_top = 8.0
+offset_right = 16.0
+offset_bottom = 152.0
+color = Color(0.9333369, 0.9333369, 0, 0.75000006)

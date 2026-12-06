@@ -1,26 +1,114 @@
 [gd_scene format=3 uid="uid://cyyvgba5rqy12"]
 
-[ext_resource type="Script" uid="uid://b7hphh0wa7fwm" path="res://Scripts/Boss/BossBase.gd" id="1_eplxi"]
-[ext_resource type="Texture2D" uid="uid://dlgkk8wxk0bxc" path="res://Graphics/Boss/EggmobileLaser.png" id="2_5k8kx"]
+[ext_resource type="Script" uid="uid://1lcvma8blpgd" path="res://Scripts/Boss/Sky_Fortress_Laser.gd" id="1_7bps4"]
+[ext_resource type="Texture2D" uid="uid://b3xk0xk2xwdjw" path="res://Graphics/Boss/SCZ/LaserCase.png" id="2_eplxi"]
 [ext_resource type="AudioStream" uid="uid://u14e5d6axr7x" path="res://Audio/SFX/Boss/s2br_BossExplosion.wav" id="4_c2v4m"]
+[ext_resource type="Texture2D" uid="uid://c1c7s3f78ewj" path="res://Graphics/Boss/SCZ/LaserLens.png" id="5_7bps4"]
+[ext_resource type="Material" uid="uid://ucnsk4i53l42" path="res://Shaders/Materials/SCZ_PalCycle.tres" id="5_lesxy"]
 [ext_resource type="AudioStream" uid="uid://bq25mlko4saoj" path="res://Audio/SFX/Boss/s2br_BossHit.wav" id="5_rew13"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bps4"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 72, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lesxy"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 48, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xo18"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 24, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rew13"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18jod"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gpsl"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j43vs"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 24, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8p7rg"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 48, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60oj3"]
+atlas = ExtResource("2_eplxi")
+region = Rect2(0, 72, 64, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0r0nv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bps4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lesxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xo18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rew13")
+}],
+"loop": false,
+"name": &"close",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18jod")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0gpsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j43vs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8p7rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60oj3")
+}],
+"loop": false,
+"name": &"open",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lesxy"]
+size = Vector2(64, 16)
+
 [sub_resource type="RectangleShape2D" id="5"]
-size = Vector2(48, 32)
+size = Vector2(32, 16)
 
 [node name="SkyLaser" type="CharacterBody2D" unique_id=1540087462]
 collision_layer = 16384
-collision_mask = 0
-script = ExtResource("1_eplxi")
+collision_mask = 6
+script = ExtResource("1_7bps4")
 boss_name = "Sky Fortress"
 
-[node name="EggMobile" type="Sprite2D" parent="." unique_id=780171539]
-position = Vector2(0, 16)
-texture = ExtResource("2_5k8kx")
-offset = Vector2(0, -8)
+[node name="LaserCase" type="AnimatedSprite2D" parent="." unique_id=2131915631]
+position = Vector2(0, 12)
+sprite_frames = SubResource("SpriteFrames_0r0nv")
+animation = &"open"
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1516443891]
-shape = SubResource("5")
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_lesxy")
 
 [node name="Hit" type="AudioStreamPlayer" parent="." unique_id=663550420]
 stream = ExtResource("5_rew13")
@@ -31,12 +119,22 @@ stream = ExtResource("4_c2v4m")
 bus = &"SFX"
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1834286469]
+show_behind_parent = true
+position = Vector2(0, 8)
 collision_layer = 0
 collision_mask = 528384
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=472832086]
 modulate = Color(1, 0, 0, 1)
 shape = SubResource("5")
+
+[node name="DamageLens" type="Sprite2D" parent="HitBox" unique_id=1644826664]
+show_behind_parent = true
+material = ExtResource("5_lesxy")
+position = Vector2(0, 8)
+texture = ExtResource("5_7bps4")
+offset = Vector2(0, -8)
+vframes = 3
 
 [node name="Timers" type="Node" parent="." unique_id=1241122135]
 

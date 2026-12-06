@@ -6,7 +6,7 @@ var is_moving: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if controller:
-		controller.boss_over.connect(begin_descent)
+		controller.boss_defeated.connect(begin_descent)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
